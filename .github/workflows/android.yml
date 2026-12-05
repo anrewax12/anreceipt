@@ -42,8 +42,8 @@ jobs:
         run: |
           gh release delete android-test --yes --cleanup-tag || true
           gh release create android-test AnReceipt-test.apk --prerelease --target "${{ github.sha }}" \
-            --title "AnReceipt for Android (test build ${{ github.run_number }})" \
-            --notes "Test build. Download AnReceipt-test.apk on your Android phone, open it, and allow installing from this source when asked."
+            --title "AnReceipt for Android 1.0.${{ github.run_number }}" \
+            --notes "Download AnReceipt-test.apk on your Android phone, open it, and allow installing from this source when asked."
       - uses: actions/upload-artifact@v4
         with:
           name: AnReceipt-android-${{ github.run_number }}

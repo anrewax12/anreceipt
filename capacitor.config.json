@@ -4,9 +4,23 @@
   "webDir": "www",
   "server": {
     "url": "https://anreceipt.pages.dev/app",
-    "allowNavigation": ["anreceipt.pages.dev"],
+    "allowNavigation": [
+      "anreceipt.pages.dev"
+    ],
     "errorPath": "offline.html"
   },
-  "android": { "allowMixedContent": false, "backgroundColor": "#231d4f" },
-  "ios": { "contentInset": "never", "backgroundColor": "#231d4f", "limitsNavigationsToAppBoundDomains": true }
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#231d4f",
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#231d4f",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "Camera": {},
+    "Share": {}
+  }
 }
