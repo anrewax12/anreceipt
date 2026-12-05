@@ -3,7 +3,7 @@
 The Android and iPhone apps for AnReceipt. They open the live app at https://anreceipt.pages.dev/app, so any change deployed to the website shows up in the apps right away, with no new release needed.
 
 ## Android
-Every push to `main` builds a test APK. Open **Actions → Android app → latest run → Artifacts**, download `AnReceipt-android-N`, unzip, and install `AnReceipt-test.apk` on an Android phone (allow "install unknown apps" when asked).
+Every push to `main` builds a test APK and publishes it on the **Releases** page as "AnReceipt for Android (test build N)". Open that page on your Android phone (signed in to GitHub), tap `AnReceipt-test.apk`, and allow installing from your browser when asked. The APK is also attached to each run under **Actions → Android app → Artifacts**.
 
 For the Google Play Store you need a signed release. Add these repository secrets and the workflow also builds `AnReceipt-release.apk` and `app-release.aab`:
 `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
