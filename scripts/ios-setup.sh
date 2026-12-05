@@ -23,5 +23,10 @@ ruby -e '
     ref = g.new_file("PrivacyInfo.xcprivacy")
     t.resources_build_phase.add_file_reference(ref)
   end
+  t.build_configurations.each do |c|
+    c.build_settings["PRODUCT_BUNDLE_IDENTIFIER"] = "com.anrewax.anreceipt"
+    c.build_settings["DEVELOPMENT_TEAM"] = ENV["TEAM_ID"].to_s
+    c.build_settings["CODE_SIGN_STYLE"] = "Automatic"
+  end
   p.save
 '
