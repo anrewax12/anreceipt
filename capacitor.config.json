@@ -1,0 +1,12 @@
+{
+  "appId": "com.anrewax.anreceipt",
+  "appName": "AnReceipt",
+  "webDir": "www",
+  "server": {
+    "url": "https://anreceipt.pages.dev/app",
+    "allowNavigation": ["anreceipt.pages.dev"],
+    "errorPath": "offline.html"
+  },
+  "android": { "allowMixedContent": false, "backgroundColor": "#231d4f" },
+  "ios": { "contentInset": "never", "backgroundColor": "#231d4f", "limitsNavigationsToAppBoundDomains": true }
+}

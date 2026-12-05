@@ -1,0 +1,47 @@
+name: Android app
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env: { BUILD_NUMBER: "${{ github.run_number }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install --no-audit --no-fund
+      - run: npx cap add android
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#231d4f' --splashBackgroundColor '#231d4f'
+      - run: bash scripts/android-setup.sh
+      - run: npx cap sync android
+      - name: Build test APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Signed release APK (only when signing secrets exist)
+        if: ${{ env.KS != '' }}
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        working-directory: android
+        run: |
+          echo "$KS" | base64 -d > release.jks
+          ./gradlew assembleRelease bundleRelease --no-daemon
+          BT=$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          $ANDROID_HOME/build-tools/$BT/apksigner sign --ks release.jks --ks-pass env:KS_PASS --key-pass env:KEY_PASS --ks-key-alias "$KEY_ALIAS" --out app/build/outputs/apk/release/AnReceipt-release.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          jarsigner -keystore release.jks -storepass "$KS_PASS" -keypass "$KEY_PASS" app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+          rm release.jks
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk AnReceipt-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnReceipt-android-${{ github.run_number }}
+          path: |
+            AnReceipt-test.apk
+            android/app/build/outputs/apk/release/AnReceipt-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
